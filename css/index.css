@@ -108,6 +108,10 @@ h1 {
     top: calc(40vh + 160px);
 }
 
+#mute-button{
+    top: calc(40vh + 240px);
+}
+
 .badge{
     position: fixed;
     padding: 5px 10px;

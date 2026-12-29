@@ -17,11 +17,13 @@ var height = document.querySelector('.height');
 var warningTop = document.querySelector('.warning');
 var scoreButton = document.querySelector('#score-button');
 var modeButton = document.querySelector('#mode-button');
+var muteButton = document.querySelector('#mute-button');
 var area = document.querySelector('.area');
 var highscore = localStorage['highscore0'] || 0;
 var won = false;
 var modeText;
 var mode = localStorage['mode'] || 0;
+var muted = localStorage['muted'] === 'true';
 
 var player1 = new Tone.Player({
     "url": "audio/Andreas_Theme.mp3",
@@ -39,6 +41,9 @@ var player3 = new Tone.Player({
 }).toMaster();
 
 var players = [player1, player2, player3];
+players.forEach(function (player) {
+    player.mute = muted;
+});
 
 var synth = new Tone.PolySynth(6, Tone.Synth, {
     "oscillator": {
@@ -59,10 +64,24 @@ var synth = new Tone.PolySynth(6, Tone.Synth, {
 $(document).ready(function () {
     mode = mode - 1;
     switchMode();
+    updateMuteButton();
     if (highscore !== 0) {
         scoreButton.innerHTML = 'Highscore: ' + highscore + ' m';
     }
 });
+
+function updateMuteButton() {
+    muteButton.innerHTML = 'Music: ' + (muted ? 'Off' : 'On');
+}
+
+function toggleMute() {
+    muted = !muted;
+    players.forEach(function (player) {
+        player.mute = muted;
+    });
+    localStorage['muted'] = muted;
+    updateMuteButton();
+}
 
 function showStartPopup() {
     swal({
@@ -152,6 +171,7 @@ function showHighscorePopup() {
 
 document.getElementById("start-button").onclick = showStartPopup;
 document.getElementById("mode-button").onclick = switchMode;
+document.getElementById("mute-button").onclick = toggleMute;
 document.getElementById("score-button").onclick = showHighscorePopup;
 document.getElementById("about-button").onclick = showAboutPopup;
 
